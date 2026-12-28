@@ -203,6 +203,17 @@ node scripts/setup.mjs --restore "~/.gemini/config/config.json.backup-2026-12-28
 - **API Key 明文落盘**：配置里必须保存 key，Antigravity 才能直接鉴权。脚本不会打印或上传 key，也不会把 key 写进仓库；在 POSIX 上会尽量把配置文件设为 `0600`。请把 `~/.gemini/config/config.json` 当作敏感文件，不要提交或分享。备份文件也不应提交。
 - **x-opencode-session**：默认值是固定的 `ses_antigravity_desktop_opencode_go`。OpenCode 用这个头做路由和 prompt cache 优化；固定值可用，但不是每个会话唯一。如需自定义，可传 `--session-id`。
 
+## 附赠：Antigravity 中文界面（zh-ui/）
+
+如果 Antigravity 的 **Settings → Appearance** 里还没有 **Language** 选项（账号尚未进入官方中文灰度），仓库里的 [`zh-ui/`](zh-ui/README.md) 提供一个 Windows 启动器：不修改安装目录，通过本机 CDP 注入运行配置，启用 Antigravity 自带的简体中文词库。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File zh-ui/install.ps1
+# 完全退出 Antigravity 后，双击桌面上的“Antigravity 中文”
+```
+
+它和上面的 OpenCode Go 网关配置互相独立，可同时使用。细节、已验证结果与注意事项见 [`zh-ui/README.md`](zh-ui/README.md)。
+
 ## 原理与参考
 
 - [Antigravity：选择模型（BYOK 限制）](https://antigravity.google/docs/models/)
@@ -210,7 +221,7 @@ node scripts/setup.mjs --restore "~/.gemini/config/config.json.backup-2026-12-28
 - [OpenCode Go](https://opencode.ai/docs/console/go/) 与 [OpenCode Harnesses（Base URL 与 API 路径）](https://opencode.ai/docs/console/harnesses/)
 - [magpie 的 antigravity.go](https://github.com/yetone/magpie/blob/main/internal/agent/antigravity.go)：社区项目，展示了 Antigravity desktop 对 `gateway` 配置的读取方式，以及 32 个自定义模型上限。
 
-这个仓库只做一件事：把经过验证的最小 `gateway` 配置和模型目录写成脚本，让 Antigravity 桌面端用自己的方式直连 OpenCode Go。欢迎按自己的地区和模型偏好调整 `profiles/curated.json`。
+这个仓库的核心是把经过验证的最小 `gateway` 配置和模型目录写成脚本，让 Antigravity 桌面端用自己的方式直连 OpenCode Go；`zh-ui/` 另外提供中文界面启动器。欢迎按自己的地区和模型偏好调整 `profiles/curated.json`。
 
 ## License
 
