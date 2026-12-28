@@ -1,0 +1,13 @@
+# Local secrets and machine-specific files
+.env
+.env.*
+*.local.json
+config.json
+*.backup-*.json
+*.bak
+
+# Logs / OS junk
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
